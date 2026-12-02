@@ -29,11 +29,9 @@ jobs:
 
       - name: Cek Struktur File & Manifest APK
         run: |
-          echo "=== DAFTAR FILE DI REPO ==="
-          find app -maxdepth 6
-          echo "=== ISI MANIFEST DI DALAM APK ==="
+          find app/src -maxdepth 6
           BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 -type d | sort -V | tail -n 1)
-          $BUILD_TOOLS/aapt2 dump badging app/build/outputs/apk/debug/app-debug.apk || true
+          $BUILD_TOOLS/aapt2 dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package:|launchable-activity|application:"
 
       - name: Build Release APK
         run: gradle assembleRelease
