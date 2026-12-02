@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Area Preview Kamera & Hasil Foto -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:background="#111111">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/cameraPreviewView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <ImageView
+                    android:id="@+id/ivPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <!-- Kontrol Kamera Depan/Belakang & Lampu -->
+                <LinearLayout
+                    android:id="@+id/cameraControlsBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:background="#66000000"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="6dp">
+
+                    <Button
+                        android:id="@+id/btnSwitchCamera"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kamera: Belakang"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleFlash"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Lampu Belakang: MATI"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCapturePhoto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="10dp"
+                    android:backgroundTint="#E53935"
+                    android:text="Jepret Foto"
+                    android:textColor="#FFFFFF" />
+            </FrameLayout>
+
+            <!-- Hidden MapView untuk mengambil snapshot peta -->
+            <com.google.android.gms.maps.MapView
+                android:id="@+id/mapView"
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:visibility="gone" />
+
+            <!-- Tombol Mode Kamera, Pilih Galeri & Pilih Logo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnOpenCameraMode"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Kamera"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnPickImage"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="Galeri"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnPickLogo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="Logo"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Input Data Timestamp Manual -->
+            <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nama Lengkap" />
+            <EditText android:id="@+id/etDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Tanggal (Misal: 02 Des 2026)" />
+            <EditText android:id="@+id/etTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Waktu (Misal: 08:56:00 WIB)" />
+            <EditText android:id="@+id/etCoords" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Koordinat (Misal: -6.4058, 107.4563)" />
+            <EditText android:id="@+id/etLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Alamat / Lokasi Lengkap" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText android:id="@+id/etAltitude" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Altitude (m)" />
+                <EditText android:id="@+id/etSpeed" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Speed (km/h)" />
+            </LinearLayout>
+
+            <!-- Pengaturan 6 Posisi -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Posisi Teks Timestamp" android:textStyle="bold" />
+            <Spinner android:id="@+id/spTextPos" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Posisi Maps" android:textStyle="bold" />
+            <Spinner android:id="@+id/spMapPos" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Posisi Kompas" android:textStyle="bold" />
+            <Spinner android:id="@+id/spCompassPos" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAutoCompass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Arah Kompas Otomatis (Sensor HP)" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Posisi Logo" android:textStyle="bold" />
+            <Spinner android:id="@+id/spLogoPos" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <!-- Pengaturan Ukuran & Opacity -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Ukuran Teks &amp; Opacity" android:textStyle="bold" />
+            <SeekBar android:id="@+id/sbTextScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+            <SeekBar android:id="@+id/sbTextAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Maps &amp; Opacity" android:textStyle="bold" />
+            <SeekBar android:id="@+id/sbMapScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+            <SeekBar android:id="@+id/sbMapAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="220" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Kompas &amp; Opacity" android:textStyle="bold" />
+            <SeekBar android:id="@+id/sbCompassScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+            <SeekBar android:id="@+id/sbCompassAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Logo &amp; Opacity" android:textStyle="bold" />
+            <SeekBar android:id="@+id/sbLogoScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
+            <SeekBar android:id="@+id/sbLogoAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
+
+            <Button
+                android:id="@+id/btnRenderSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+              android:backgroundTint="#1E88E5"
+android:text="Terapkan & Simpan ke Galeri"
+android:textColor="#FFFFFF" />
+
+          ### 4. Folder `java/com/example/timestampgallery/` (Kode Logika Kotlin)
+
+#### File 6: `LicenseManager.kt`
+```kotlin
+package com.example.timestampgallery
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+import java.util.concurrent.Executors
+
+object LicenseManager {
+
+    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    private const val SCRIPT_URL = "https://script.google.com/macros/s/MASUKKAN_ID_SCRIPT_ANDA/exec"
+
+    private const val PREF_NAME = "secure_license_prefs"
+    private const val KEY_IS_ACTIVATED = "is_activated"
+    private const val KEY_LICENSE_CODE = "license_code"
+
+    private val executor = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    @SuppressLint("HardwareIds")
+    fun getDeviceId(context: Context): String {
+        val rawId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "UNKNOWN"
+        val bytes = MessageDigest.getInstance("SHA-256").digest(rawId.toByteArray())
+        return bytes.joinToString("") { "%02X".format(it) }.take(12)
+    }
+
+    private fun getSecurePrefs(context: Context) = EncryptedSharedPreferences.create(
+        context,
+        PREF_NAME,
+        MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
+        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+    )
+
+    fun isLocallyActivated(context: Context): Boolean {
+        return getSecurePrefs(context).getBoolean(KEY_IS_ACTIVATED, false)
+    }
+
+    fun getSavedLicenseCode(context: Context): String? {
+        return getSecurePrefs(context).getString(KEY_LICENSE_CODE, null)
+    }
+
+    fun activateLicense(
+        context: Context,
+        inputCode: String,
+        onResult: (success: Boolean, message: String) -> Unit
+    ) {
+        val cleanCode = inputCode.trim().uppercase()
+        val currentDeviceId = getDeviceId(context)
+
+        sendRequestToSheet("activate", cleanCode, currentDeviceId) { success, message ->
+            if (success) {
+                getSecurePrefs(context).edit()
+                    .putBoolean(KEY_IS_ACTIVATED, true)
+                    .putString(KEY_LICENSE_CODE, cleanCode)
+                    .apply()
+            }
+            onResult(success, message)
+        }
+    }
+
+    fun verifyBackgroundStatus(context: Context, onRevoked: () -> Unit) {
+        val savedCode = getSavedLicenseCode(context) ?: return
+        val currentDeviceId = getDeviceId(context)
+
+        sendRequestToSheet("check", savedCode, currentDeviceId) { success, message ->
+            if (!success && !message.startsWith("ERROR_NETWORK")) {
+                getSecurePrefs(context).edit().clear().apply()
+                onRevoked()
+            }
+        }
+    }
+
+    private fun sendRequestToSheet(
+        action: String,
+        code: String,
+        deviceId: String,
+        callback: (Boolean, String) -> Unit
+    ) {
+        executor.execute {
+            try {
+                val url = URL(SCRIPT_URL)
+                val conn = url.openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                conn.doOutput = true
+                conn.instanceFollowRedirects = true
+                conn.connectTimeout = 10000
+                conn.readTimeout = 10000
+
+                val payload = JSONObject().apply {
+                    put("action", action)
+                    put("code", code)
+                    put("deviceId", deviceId)
+                }
+
+                conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+
+                val responseText = conn.inputStream.bufferedReader().use { it.readText() }
+                val json = JSONObject(responseText)
+                val success = json.getBoolean("success")
+                val message = json.getString("message")
+
+                mainHandler.post { callback(success, message) }
+            } catch (e: Exception) {
+                mainHandler.post { callback(false, "ERROR_NETWORK: Periksa koneksi internet Anda.") }
+            }
+        }
+    }
+}
