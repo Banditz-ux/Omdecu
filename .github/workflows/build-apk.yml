@@ -1,9 +1,9 @@
-name: Build Timestamp Gallery APK
+name: Build & Sign Release APK
 
 on:
   push:
     branches: [ "main", "master" ]
-  workflow_dispatch: # Memungkinkan Anda klik tombol "Run workflow" manual di GitHub
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,19 +22,31 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Beri Izin Eksekusi Gradlew
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
 
-      - name: Build Debug APK (Siap Instal Langsung)
-        run: ./gradlew assembleDebug
+      - name: Build Debug APK
+        run: gradle assembleDebug
 
-      - name: Build Release APK (Terenkripsi ProGuard)
-        run: ./gradlew assembleRelease
+      - name: Build Release APK
+        run: gradle assembleRelease
 
-      - name: Upload Hasil APK ke GitHub Artifacts
+      - name: Tanda Tangani (Sign) Release APK Otomatis
+        id: sign_app
+        uses: r0adkll/sign-android-release@v1
+        with:
+          releaseDirectory: app/build/outputs/apk/release
+          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
+          alias: ${{ secrets.ALIAS }}
+          keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Upload Hasil APK ke Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: TimestampGallery-APK
           path: |
             app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
+            ${{ steps.sign_app.outputs.signedReleaseFile }}
