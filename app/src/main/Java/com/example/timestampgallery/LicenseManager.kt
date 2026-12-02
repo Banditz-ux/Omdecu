@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
 object LicenseManager {
 
     // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
-    private const val SCRIPT_URL = "https://google.com"
+    private const val SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyqmOzIRRSeLvlztUfR1ZILmSfJZ4gf8rvf9kGJPfP2DPzCwfNl-EtuhdOA18HRsYidTg/exec"
 
     private const val PREF_NAME = "secure_license_prefs"
     private const val KEY_IS_ACTIVATED = "is_activated"
