@@ -8,9 +8,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
-
+    
     <application
         android:allowBackup="false"
+        android:icon="@drawable/ic_compass"
         android:label="Timestamp Gallery"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
 
