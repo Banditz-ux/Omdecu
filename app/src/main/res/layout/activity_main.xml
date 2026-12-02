@@ -113,7 +113,7 @@
             <!-- Input Data Timestamp Manual -->
             <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nama Lengkap" />
             <EditText android:id="@+id/etDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Tanggal (Misal: 02 Des 2026)" />
-            <EditText android:id="@+id/etTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Waktu (Misal: 12:17:00 WIB)" />
+            <EditText android:id="@+id/etTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Waktu (Misal: 12:47:00 WIB)" />
             <EditText android:id="@+id/etCoords" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Koordinat (Misal: -6.4058, 107.4563)" />
             <EditText android:id="@+id/etLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Alamat / Lokasi Lengkap" />
 
@@ -145,20 +145,20 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Posisi Logo" android:textStyle="bold" />
             <Spinner android:id="@+id/spLogoPos" android:layout_width="match_parent" android:layout_height="wrap_content" />
 
-            <!-- Pengaturan Ukuran & Opacity -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Ukuran Teks &amp; Opacity" android:textStyle="bold" />
+            <!-- Pengaturan Ukuran dan Opacity (Bebas simbol ampersand) -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Ukuran Teks dan Opacity" android:textStyle="bold" />
             <SeekBar android:id="@+id/sbTextScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
             <SeekBar android:id="@+id/sbTextAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Maps &amp; Opacity" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Maps dan Opacity" android:textStyle="bold" />
             <SeekBar android:id="@+id/sbMapScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
             <SeekBar android:id="@+id/sbMapAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="220" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Kompas &amp; Opacity" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Kompas dan Opacity" android:textStyle="bold" />
             <SeekBar android:id="@+id/sbCompassScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
             <SeekBar android:id="@+id/sbCompassAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Logo &amp; Opacity" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ukuran Logo dan Opacity" android:textStyle="bold" />
             <SeekBar android:id="@+id/sbLogoScale" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="200" android:progress="100" />
             <SeekBar android:id="@+id/sbLogoAlpha" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="255" android:progress="255" />
 
@@ -168,5 +168,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="#1E88E5"
-android:text="Terapkan & Simpan ke Galeri"
-android:textColor="#FFFFFF" />
+android:text="Terapkan dan Simpan ke Galeri"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:id="@+id/frontFlashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        android:visibility="gone" />
+
+</FrameLayout>
